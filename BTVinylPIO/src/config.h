@@ -25,3 +25,9 @@ constexpr gpio_num_t BUTTON_PIN = GPIO_NUM_13;
 // LEDs: any output pin, e.g. 4, 13, 14, 16-19, 21-23, 25-27, 32, 33
 constexpr int BLUE_LED_PIN  = 14;
 constexpr int WHITE_LED_PIN = 26;
+
+constexpr bool  USE_SPIKE_FILTER = true;
+constexpr float LOWPASS_HZ       = 15000;  // 0 = off, 12000 = softer
+constexpr int   OVERSAMPLE       = 1;      // 1 or 2
+constexpr int   BUFFER_FRAMES    = 1024;
+constexpr bool  DEBUG_AUDIO      = true;

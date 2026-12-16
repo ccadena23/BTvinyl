@@ -2,6 +2,7 @@
 #include "audio_input.h"
 #include "bt_link.h"
 #include "controls.h"
+#include "config.h"
 
 void setup() {
   Serial.begin(115200);
@@ -29,5 +30,14 @@ void loop() {
     powerOff();
   }
   updateLeds(btConnected());
+
+  static uint32_t lastStats = 0;
+  if (DEBUG_AUDIO && btConnected() && millis() - lastStats >= 1000) {
+    lastStats = millis();
+    AudioStats s = audioStats();
+    Serial.printf("buf=%u under=%u flush=%u clip=%u peak=%d rate=%+.0fppm\n",
+                  (unsigned)s.buffered, (unsigned)s.underruns, (unsigned)s.flushes,
+                  (unsigned)s.clipped, s.peak, s.ratePpm);
+  }
   delay(10);
 }
